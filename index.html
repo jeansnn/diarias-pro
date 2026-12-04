@@ -4,193 +4,1429 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Controle de Diárias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* TEMA ESCURO (Padrão Original) */
+        /* ==========================================================================
+           LIQUID GLASS DESIGN TOKENS — TEMA ESCURO (Padrão)
+           ========================================================================== */
         :root {
-            --app-bg: #0f172a;
-            --surface: rgba(30, 41, 59, 0.7);
-            --surface-hover: rgba(30, 41, 59, 0.9);
+            --app-bg: #070d19;
+            --orb-1: rgba(16, 185, 129, 0.22);
+            --orb-2: rgba(56, 189, 248, 0.18);
+            --orb-3: rgba(139, 92, 246, 0.14);
+
+            --glass-bg: rgba(15, 23, 42, 0.52);
+            --glass-bg-elevated: rgba(23, 35, 58, 0.68);
+            --glass-bg-hover: rgba(30, 46, 76, 0.78);
+            --glass-input-bg: rgba(15, 23, 42, 0.45);
+            --glass-input-focus: rgba(20, 32, 56, 0.72);
+
+            --glass-border: rgba(255, 255, 255, 0.13);
+            --glass-border-strong: rgba(255, 255, 255, 0.24);
+            --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
+
             --primary: #10b981;
+            --primary-bright: #34d399;
             --primary-dark: #059669;
-            --primary-light: rgba(16, 185, 129, 0.15);
+            --primary-light: rgba(16, 185, 129, 0.16);
+            --primary-glow: rgba(16, 185, 129, 0.34);
+
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
-            --border-light: rgba(255, 255, 255, 0.08);
+            --border-light: rgba(255, 255, 255, 0.09);
+
             --danger: #ef4444;
-            --danger-bg: rgba(239, 68, 68, 0.1);
+            --danger-bg: rgba(239, 68, 68, 0.14);
             --warning: #f59e0b;
-            --radius-xl: 24px;
-            --radius-lg: 16px;
-            --radius-md: 12px;
-            --shadow-sm: 0 4px 15px -3px rgba(0,0,0,0.15);
-            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.3);
-            /* Transição mais suave e longa para evitar efeito 'seco' */
-            --transition: all 0.4s ease-in-out;
+
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 9999px;
+
+            --glass-blur: blur(26px) saturate(185%);
+            --shadow-glass:
+                0 12px 36px -8px rgba(0, 0, 0, 0.45),
+                0 2px 8px -2px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+            --shadow-glass-lg:
+                0 24px 60px -12px rgba(0, 0, 0, 0.6),
+                0 6px 18px -4px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+
+            --transition-glass: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, color 0.45s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* TEMA CLARO */
+        /* ==========================================================================
+           LIQUID GLASS DESIGN TOKENS — TEMA CLARO
+           ========================================================================== */
         body.light-mode {
-            --app-bg: #f8fafc;
-            --surface: rgba(255, 255, 255, 0.95);
-            --surface-hover: #ffffff;
+            --app-bg: #eef4fb;
+            --orb-1: rgba(16, 185, 129, 0.22);
+            --orb-2: rgba(14, 165, 233, 0.20);
+            --orb-3: rgba(168, 85, 247, 0.12);
+
+            --glass-bg: rgba(255, 255, 255, 0.66);
+            --glass-bg-elevated: rgba(255, 255, 255, 0.78);
+            --glass-bg-hover: rgba(255, 255, 255, 0.92);
+            --glass-input-bg: rgba(255, 255, 255, 0.55);
+            --glass-input-focus: rgba(255, 255, 255, 0.88);
+
+            --glass-border: rgba(255, 255, 255, 0.75);
+            --glass-border-strong: rgba(255, 255, 255, 0.95);
+            --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 0 rgba(15, 23, 42, 0.04);
+
             --text-primary: #0f172a;
             --text-secondary: #475569;
-            --border-light: rgba(0, 0, 0, 0.06);
-            --shadow-sm: 0 4px 15px -3px rgba(0,0,0,0.05);
-            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.1);
+            --border-light: rgba(15, 23, 42, 0.08);
+
+            --shadow-glass:
+                0 12px 32px -8px rgba(15, 23, 42, 0.08),
+                0 2px 8px -2px rgba(15, 23, 42, 0.04),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+            --shadow-glass-lg:
+                0 24px 54px -12px rgba(15, 23, 42, 0.14),
+                0 6px 16px -4px rgba(15, 23, 42, 0.06),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
         }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+            -webkit-appearance: none;
+            appearance: none;
+        }
 
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.05); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 4px; }
+        ::selection {
+            background: rgba(16, 185, 129, 0.32);
+            color: var(--text-primary);
+        }
 
-        /* Animação suave global de cores aplicada ao Body e Elementos */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.25);
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.5);
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.28);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.45);
+        }
+
+        /* ==========================================================================
+           AMBIENT LIQUID BACKGROUND & FLOATING ORBS
+           ========================================================================== */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: var(--app-bg);
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.06) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.06) 0px, transparent 50%);
-            background-attachment: fixed;
             color: var(--text-primary);
             min-height: 100vh;
             line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
             transition: background-color 0.5s ease, color 0.5s ease;
         }
 
-        .stat-card, .card, .icon-btn, .filter-btn, .bottom-sheet, .stats-modal, .custom-dialog, .form-control {
-            transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, color 0.5s ease, transform 0.3s ease;
+        .liquid-ambient {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
         }
 
-        /* FUNÇÃO PRIVACIDADE: Efeito de desfoque nos valores */
+        .liquid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.9;
+            transform: translate3d(0, 0, 0);
+            transition: background 0.6s ease, opacity 0.6s ease;
+            animation: floatOrb 18s ease-in-out infinite alternate;
+        }
+
+        .liquid-orb--1 {
+            width: 440px;
+            height: 440px;
+            top: -110px;
+            left: -90px;
+            background: radial-gradient(circle, var(--orb-1) 0%, transparent 72%);
+        }
+
+        .liquid-orb--2 {
+            width: 480px;
+            height: 480px;
+            bottom: -140px;
+            right: -100px;
+            background: radial-gradient(circle, var(--orb-2) 0%, transparent 72%);
+            animation-delay: -6s;
+        }
+
+        .liquid-orb--3 {
+            width: 340px;
+            height: 340px;
+            top: 42%;
+            left: 48%;
+            background: radial-gradient(circle, var(--orb-3) 0%, transparent 72%);
+            animation-delay: -11s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(24px, -28px) scale(1.06); }
+            100% { transform: translate(-18px, 20px) scale(0.96); }
+        }
+
+        /* Privacidade: desfoque nos valores sensíveis */
         body.privacy-active .hideable-value {
-            filter: blur(5px);
-            opacity: 0.7;
+            filter: blur(6px);
+            opacity: 0.68;
             pointer-events: none;
             user-select: none;
-            transition: filter 0.4s ease, opacity 0.4s ease;
+            transition: filter 0.35s ease, opacity 0.35s ease;
         }
 
-        .app-container { max-width: 100%; margin: 0 auto; padding: 16px 16px 100px; }
-        .app-layout { display: flex; flex-direction: column; gap: 24px; }
+        /* ==========================================================================
+           LAYOUT PRINCIPAL (RESPONSIVO MOBILE & DESKTOP >= 850px)
+           ========================================================================== */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 16px 16px 104px;
+        }
+
+        .app-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
 
         /* Header */
-        .app-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 16px; }
-        .app-header h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(to right, var(--text-primary), var(--text-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: color 0.5s ease; }
-        .header-actions { display: flex; gap: 12px; }
-        .icon-btn { background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border-light); width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--text-primary); font-size: 1.25rem; cursor: pointer; box-shadow: var(--shadow-sm); }
-        .icon-btn:hover { transform: translateY(-2px); border-color: var(--primary-light); }
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 2px 10px;
+        }
 
-        /* Cards Estatísticas */
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-        .stat-card { background: var(--surface); backdrop-filter: blur(12px); padding: 20px; border-radius: var(--radius-xl); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); }
-        .stat-card:hover { transform: translateY(-2px); border-color: rgba(16, 185, 129, 0.3); }
-        .stat-card.primary { background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.03)); border-color: rgba(16, 185, 129, 0.2); }
-        .stat-icon { font-size: 1.5rem; margin-bottom: 12px; background: var(--border-light); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 12px; transition: background-color 0.5s ease;}
-        .stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); font-weight: 600; margin-bottom: 4px; transition: color 0.5s ease;}
-        .stat-value { font-size: 1.6rem; font-weight: 800; color: var(--text-primary); line-height: 1.2; letter-spacing: -0.5px; transition: filter 0.4s ease, color 0.5s ease; }
-        .stat-card.primary .stat-value { color: var(--primary); }
-        .stat-trend { font-size: 0.8rem; margin-top: 8px; color: var(--text-secondary); font-weight: 500; transition: color 0.5s ease;}
-        .trend-up { color: var(--primary); }
-        .trend-down { color: var(--danger); }
+        .app-header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            background: linear-gradient(135deg, var(--text-primary) 20%, var(--primary-bright) 140%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: color 0.5s ease;
+        }
 
-        /* Form Card */
-        .card { background: var(--surface); backdrop-filter: blur(12px); border-radius: var(--radius-xl); padding: 24px; border: 1px solid var(--border-light); box-shadow: var(--shadow-lg); }
-        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-        .card-header h3 { font-size: 1.2rem; font-weight: 700; transition: color 0.5s ease;}
-        .badge { background: var(--primary-light); color: var(--primary); padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.1); transition: background-color 0.5s ease;}
-        
-        .form-group { margin-bottom: 20px; }
-        .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.5s ease;}
-        .input-wrapper { position: relative; display: flex; align-items: center; }
-        .input-icon { position: absolute; left: 16px; color: var(--text-secondary); font-size: 1.1rem; transition: color 0.5s ease;}
-        .form-control { width: 100%; background: transparent; border: 1px solid var(--border-light); padding: 14px 16px 14px 48px; border-radius: var(--radius-md); font-size: 1rem; color: var(--text-primary); font-family: inherit; }
-        .form-control:focus { outline: none; border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15); }
-        
-        body:not(.light-mode) .form-control::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; } 
+        body.light-mode .app-header h1 {
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--primary-dark) 150%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-        .sugestoes-box { position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--border-light); border-radius: var(--radius-md); margin-top: 6px; max-height: 220px; overflow-y: auto; z-index: 50; box-shadow: var(--shadow-lg); display: none; transition: background-color 0.5s ease, border-color 0.5s ease;}
-        .sugestao-item { padding: 14px 16px 14px 48px; cursor: pointer; border-bottom: 1px solid var(--border-light); color: var(--text-primary); font-size: 0.95rem; transition: background-color 0.2s ease, color 0.2s ease; }
-        .sugestao-item:last-child { border-bottom: none; }
-        .sugestao-item:hover { background: rgba(16, 185, 129, 0.1); color: var(--primary); font-weight: 600; }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
 
-        .btn-primary { width: 100%; padding: 16px; border-radius: var(--radius-md); font-size: 1rem; font-weight: 700; border: none; cursor: pointer; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); margin-top: 10px; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4); }
+        .icon-btn {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-glass);
+            width: 44px;
+            height: 44px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-glass);
+        }
 
-        /* Lançamentos e Filtros */
-        .filter-section { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding: 0 4px; flex-wrap: wrap; gap: 12px; }
-        .filter-title { font-size: 1.2rem; font-weight: 700; transition: color 0.5s ease;}
-        .filter-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-        .filter-btn { background: var(--surface); border: 1px solid var(--border-light); padding: 8px 14px; border-radius: 40px; font-size: 0.85rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: var(--shadow-sm); }
-        .filter-btn:hover { border-color: var(--primary); }
+        .icon-btn:hover {
+            transform: translateY(-2px);
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-strong);
+        }
 
-        .month-header { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; margin: 16px 0 8px; border-bottom: 1px solid var(--border-light); transition: border-color 0.5s ease;}
-        .month-name { font-size: 1.15rem; font-weight: 600; color: var(--text-secondary); font-style: italic; transition: color 0.5s ease;}
-        .month-total { font-size: 1rem; font-weight: 600; color: var(--text-primary); transition: filter 0.4s ease, color 0.5s ease; }
+        .icon-btn:active {
+            transform: scale(0.94);
+        }
 
-        .list-item-clean { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--border-light); transition: background-color 0.3s ease, border-color 0.5s ease; }
-        .list-item-clean:hover { background: rgba(148, 163, 184, 0.05); }
-        .list-item-clean .text-content { flex: 1; cursor: pointer; font-size: 1.05rem; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-family: inherit; }
-        .item-value { transition: filter 0.4s ease, color 0.5s ease; }
-        .btn-delete-clean { background: none; border: none; font-size: 1.1rem; color: var(--text-secondary); opacity: 0.4; cursor: pointer; padding: 4px 8px; transition: color 0.3s ease, opacity 0.3s ease; }
-        .btn-delete-clean:hover { color: var(--danger); opacity: 1; }
+        /* ==========================================================================
+           CARDS DE ESTATÍSTICAS (LIQUID GLASS)
+           ========================================================================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
 
-        /* Modais */
-        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: all 0.4s ease; z-index: 998; }
-        .modal-open .modal-overlay, .stats-open .modal-overlay, .dialog-open .modal-overlay { opacity: 1; visibility: visible; pointer-events: auto; }
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 18px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-glass);
+            transition: var(--transition-glass);
+        }
 
-        .bottom-sheet { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 28px 28px 0 0; padding: 24px 20px 40px; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.5s ease; z-index: 999; box-shadow: 0 -10px 40px rgba(0,0,0,0.3); border-top: 1px solid var(--border-light); max-height: 85vh; overflow-y: auto;}
-        .modal-open .bottom-sheet { transform: translateY(0); }
-        .sheet-handle { width: 40px; height: 4px; background: var(--text-secondary); border-radius: 4px; margin: 0 auto 24px; opacity: 0.5; transition: background-color 0.5s ease;}
-        .sheet-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 20px; text-align: center; letter-spacing: -0.3px; transition: color 0.5s ease;}
-        .sheet-option { padding: 16px; border-radius: var(--radius-md); margin-bottom: 8px; font-size: 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: background-color 0.3s ease, border-color 0.3s ease; border: 1px solid transparent; background: rgba(0,0,0,0.02); }
-        .sheet-option:hover { background: var(--border-light); }
-        .sheet-option.selected { background: var(--primary-light); border-color: rgba(16, 185, 129, 0.2); color: var(--primary); }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            pointer-events: none;
+        }
 
-        .stats-modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.95); background: var(--surface); backdrop-filter: blur(12px); width: 90%; max-width: 400px; border-radius: var(--radius-xl); padding: 24px; border: 1px solid var(--border-light); box-shadow: var(--shadow-lg); z-index: 999; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); max-height: 90vh; overflow-y: auto;}
-        .stats-open .stats-modal { transform: translate(-50%, -50%) scale(1); opacity: 1; visibility: visible; }
-        .stats-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .stats-header h2 { font-size: 1.3rem; font-weight: 800; transition: color 0.5s ease;}
-        .btn-close { background: var(--border-light); border: none; color: var(--text-primary); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; transition: background-color 0.3s ease, color 0.3s ease; }
-        .btn-close:hover { background: var(--danger-bg); color: var(--danger); }
-        .stats-group-title { font-size: 0.85rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 800; margin: 16px 0 8px; border-bottom: 1px solid var(--border-light); padding-bottom: 6px; letter-spacing: 0.5px; transition: border-color 0.5s ease, color 0.5s ease;}
-        .stats-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.95rem; font-weight: 500; transition: color 0.5s ease;}
-        .stats-row strong { color: var(--primary); font-weight: 800; transition: filter 0.4s ease, color 0.5s ease;}
+        .stat-card:hover {
+            transform: translateY(-3px);
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-strong);
+        }
 
-        /* DIÁLOGOS CUSTOMIZADOS (Confirmação e Alertas) */
-        .custom-dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.95); background: var(--surface); backdrop-filter: blur(16px); width: 85%; max-width: 320px; border-radius: var(--radius-lg); padding: 24px; border: 1px solid var(--border-light); box-shadow: var(--shadow-lg); z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); text-align: center; }
-        .dialog-open .custom-dialog { transform: translate(-50%, -50%) scale(1); opacity: 1; visibility: visible; }
-        .custom-dialog h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--text-primary); font-weight: 800; letter-spacing: -0.3px; transition: color 0.5s ease;}
-        .custom-dialog p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.4; transition: color 0.5s ease;}
-        .dialog-buttons { display: flex; gap: 12px; justify-content: center; }
-        .btn-dialog { flex: 1; padding: 14px; border-radius: var(--radius-md); font-weight: 700; border: none; cursor: pointer; transition: transform 0.3s ease, background-color 0.3s ease; font-size: 0.95rem; }
-        .btn-cancel { background: transparent; color: var(--text-primary); border: 1px solid var(--border-light); }
-        .btn-cancel:hover { background: rgba(148, 163, 184, 0.1); }
-        .btn-confirm { background: var(--primary); color: white; }
-        .btn-confirm:hover { background: var(--primary-dark); transform: translateY(-2px); }
-        .btn-confirm.danger { background: var(--danger); }
-        .btn-confirm.danger:hover { background: #dc2626; transform: translateY(-2px); }
+        .stat-card:active {
+            transform: scale(0.98);
+        }
 
+        .stat-card.primary {
+            background: linear-gradient(150deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.06));
+            border-color: rgba(16, 185, 129, 0.35);
+            box-shadow: var(--shadow-glass), 0 8px 28px -10px var(--primary-glow);
+        }
+
+        .stat-icon {
+            font-size: 1.45rem;
+            margin-bottom: 12px;
+            background: var(--glass-input-bg);
+            border: 1px solid var(--glass-border);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            transition: var(--transition-glass);
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-secondary);
+            font-weight: 700;
+            margin-bottom: 4px;
+            transition: color 0.5s ease;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            transition: filter 0.35s ease, color 0.5s ease;
+        }
+
+        .stat-card.primary .stat-value {
+            color: var(--primary-bright);
+        }
+
+        body.light-mode .stat-card.primary .stat-value {
+            color: var(--primary-dark);
+        }
+
+        .stat-trend {
+            font-size: 0.78rem;
+            margin-top: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.5s ease;
+        }
+
+        /* ==========================================================================
+           FORMULÁRIO "NOVO REGISTRO" (GLASS CARD)
+           ========================================================================== */
+        .card {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-glass-lg);
+            transition: var(--transition-glass);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .card-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            transition: color 0.5s ease;
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary-bright);
+            padding: 6px 13px;
+            border-radius: var(--radius-pill);
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            backdrop-filter: blur(10px);
+            transition: var(--transition-glass);
+        }
+
+        body.light-mode .badge {
+            color: var(--primary-dark);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            transition: color 0.5s ease;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            pointer-events: none;
+            transition: color 0.4s ease;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--glass-input-bg);
+            border: 1px solid var(--glass-border);
+            padding: 14px 16px 14px 46px;
+            border-radius: var(--radius-md);
+            font-size: 0.98rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            box-shadow: var(--glass-highlight);
+            transition: var(--transition-glass);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--glass-input-focus);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2), var(--glass-highlight);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.72;
+        }
+
+        /* Remove setas nativas feias do input numérico */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Campo de Data Customizado Liquid Glass (substitui <input type="date"> nativo) */
+        .custom-date-trigger {
+            width: 100%;
+            background: var(--glass-input-bg);
+            border: 1px solid var(--glass-border);
+            padding: 13px 16px 13px 46px;
+            border-radius: var(--radius-md);
+            font-size: 0.98rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            box-shadow: var(--glass-highlight);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            transition: var(--transition-glass);
+        }
+
+        .custom-date-trigger:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-strong);
+        }
+
+        .custom-date-trigger.active,
+        .custom-date-trigger:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--glass-input-focus);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2), var(--glass-highlight);
+        }
+
+        .date-trigger-badge {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--primary-light);
+            color: var(--primary-bright);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        body.light-mode .date-trigger-badge {
+            color: var(--primary-dark);
+        }
+
+        /* Chips rápidos de valor (R$) em estilo pílula Liquid Glass */
+        .quick-values-row {
+            display: flex;
+            gap: 7px;
+            margin-top: 9px;
+            flex-wrap: wrap;
+        }
+
+        .quick-chip {
+            background: var(--glass-input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            box-shadow: var(--glass-highlight);
+            transition: var(--transition-glass);
+        }
+
+        .quick-chip:hover {
+            background: var(--primary-light);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: var(--primary-bright);
+            transform: translateY(-1px);
+        }
+
+        body.light-mode .quick-chip:hover {
+            color: var(--primary-dark);
+        }
+
+        .quick-chip:active {
+            transform: scale(0.95);
+        }
+
+        /* Caixa de Sugestões (Autocomplete Glass Elevado) */
+        .sugestoes-box {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: var(--glass-bg-elevated);
+            backdrop-filter: blur(30px) saturate(200%);
+            -webkit-backdrop-filter: blur(30px) saturate(200%);
+            border: 1px solid var(--glass-border-strong);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            max-height: 230px;
+            overflow-y: auto;
+            z-index: 60;
+            box-shadow: var(--shadow-glass-lg);
+            display: none;
+        }
+
+        .sugestao-item {
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3px;
+            border: 1px solid transparent;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+        }
+
+        .sugestao-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .sugestao-item:hover {
+            background: var(--primary-light);
+            border-color: rgba(16, 185, 129, 0.28);
+            color: var(--primary-bright);
+            font-weight: 600;
+            transform: translateX(2px);
+        }
+
+        body.light-mode .sugestao-item:hover {
+            color: var(--primary-dark);
+        }
+
+        .sugestao-count {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            background: var(--glass-input-bg);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-light);
+        }
+
+        /* Caixa de Sugestões (Autocomplete Glass) */
+        .sugestoes-box {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: var(--glass-bg-elevated);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid var(--glass-border-strong);
+            border-radius: var(--radius-md);
+            max-height: 220px;
+            overflow-y: auto;
+            z-index: 50;
+            box-shadow: var(--shadow-glass-lg);
+            display: none;
+        }
+
+        .sugestao-item {
+            padding: 13px 16px 13px 46px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-primary);
+            font-size: 0.94rem;
+            transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .sugestao-item:last-child {
+            border-bottom: none;
+        }
+
+        .sugestao-item:hover {
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--primary-bright);
+            font-weight: 600;
+            padding-left: 50px;
+        }
+
+        body.light-mode .sugestao-item:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Botão Primário Liquid Glass */
+        .btn-primary {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: var(--radius-pill);
+            font-size: 1rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+            box-shadow: 0 8px 24px -4px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 12px 28px -4px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        /* ==========================================================================
+           MODAIS, BOTTOM SHEET, CALENDÁRIO & DIÁLOGOS CUSTOMIZADOS (LIQUID GLASS)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+            z-index: 998;
+        }
+
+        .modal-open .modal-overlay,
+        .stats-open .modal-overlay,
+        .dialog-open .modal-overlay,
+        .calendar-open .modal-overlay {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* Calendário Flutuante Liquid Glass */
+        .calendar-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.93);
+            background: var(--glass-bg-elevated);
+            backdrop-filter: blur(32px) saturate(200%);
+            -webkit-backdrop-filter: blur(32px) saturate(200%);
+            width: 92%;
+            max-width: 370px;
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            border: 1px solid var(--glass-border-strong);
+            box-shadow: var(--shadow-glass-lg);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .calendar-open .calendar-modal {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            gap: 8px;
+        }
+
+        .calendar-month-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+            color: var(--text-primary);
+            text-align: center;
+            flex: 1;
+        }
+
+        .cal-nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: var(--glass-input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--glass-highlight);
+            transition: var(--transition-glass);
+        }
+
+        .cal-nav-btn:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--primary);
+            color: var(--primary-bright);
+        }
+
+        body.light-mode .cal-nav-btn:hover {
+            color: var(--primary-dark);
+        }
+
+        .cal-nav-btn:active {
+            transform: scale(0.92);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .calendar-weekdays span {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            padding: 4px 0;
+        }
+
+        .calendar-days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .cal-day-btn {
+            aspect-ratio: 1 / 1;
+            border-radius: 13px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, color 0.2s ease;
+        }
+
+        .cal-day-btn:hover:not(.empty) {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-strong);
+            transform: scale(1.06);
+        }
+
+        .cal-day-btn.empty {
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .cal-day-btn.today {
+            border-color: rgba(16, 185, 129, 0.45);
+            background: var(--primary-light);
+            color: var(--primary-bright);
+            font-weight: 800;
+        }
+
+        body.light-mode .cal-day-btn.today {
+            color: var(--primary-dark);
+        }
+
+        .cal-day-btn.selected {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.35) !important;
+            font-weight: 800;
+            box-shadow: 0 6px 16px -3px var(--primary-glow);
+        }
+
+        .cal-day-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--primary-bright);
+            margin-top: 2px;
+        }
+
+        .cal-day-btn.selected .cal-day-dot {
+            background: #ffffff;
+        }
+
+        .calendar-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .cal-quick-btn {
+            flex: 1;
+            padding: 9px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--glass-input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-glass);
+        }
+
+        .cal-quick-btn:hover {
+            background: var(--primary-light);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: var(--primary-bright);
+        }
+
+        body.light-mode .cal-quick-btn:hover {
+            color: var(--primary-dark);
+        }
+
+        .cal-close-btn {
+            padding: 9px 14px;
+            border-radius: var(--radius-pill);
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-glass);
+        }
+
+        .cal-close-btn:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .filter-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            transition: color 0.5s ease;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--glass-bg-elevated);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            padding: 9px 15px;
+            border-radius: var(--radius-pill);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: var(--shadow-glass);
+            transition: var(--transition-glass);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-1.5px);
+            background: var(--glass-bg-hover);
+            border-color: var(--primary);
+        }
+
+        .filter-btn:active {
+            transform: scale(0.96);
+        }
+
+        .month-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 10px 4px;
+            margin: 18px 0 8px;
+            border-bottom: 1px solid var(--border-light);
+            transition: border-color 0.5s ease;
+        }
+
+        .month-header:first-child {
+            margin-top: 4px;
+        }
+
+        .month-name {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            font-style: italic;
+            transition: color 0.5s ease;
+        }
+
+        .month-total {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            transition: filter 0.35s ease, color 0.5s ease;
+        }
+
+        .list-item-clean {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 10px;
+            margin-bottom: 4px;
+            border-radius: var(--radius-md);
+            border-bottom: 1px solid var(--border-light);
+            transition: background-color 0.25s ease, border-color 0.45s ease, transform 0.2s ease;
+        }
+
+        .list-item-clean:hover {
+            background: var(--glass-bg-elevated);
+        }
+
+        .list-item-clean .text-content {
+            flex: 1;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-family: inherit;
+        }
+
+        .item-value {
+            font-weight: 600;
+            transition: filter 0.35s ease, color 0.45s ease;
+        }
+
+        .btn-delete-clean {
+            background: transparent;
+            border: 1px solid transparent;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            opacity: 0.48;
+            cursor: pointer;
+            padding: 6px 9px;
+            border-radius: 10px;
+            transition: color 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-delete-clean:hover {
+            color: var(--danger);
+            background: var(--danger-bg);
+            border-color: rgba(239, 68, 68, 0.25);
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           MODAIS, BOTTOM SHEET & DIÁLOGOS CUSTOMIZADOS (LIQUID GLASS)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+            z-index: 998;
+        }
+
+        .modal-open .modal-overlay,
+        .stats-open .modal-overlay,
+        .dialog-open .modal-overlay {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .bottom-sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--glass-bg-elevated);
+            backdrop-filter: blur(32px) saturate(190%);
+            -webkit-backdrop-filter: blur(32px) saturate(190%);
+            border-radius: 30px 30px 0 0;
+            padding: 22px 20px 38px;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.5s ease;
+            z-index: 999;
+            box-shadow: var(--shadow-glass-lg);
+            border-top: 1px solid var(--glass-border-strong);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-open .bottom-sheet {
+            transform: translateY(0);
+        }
+
+        .sheet-handle {
+            width: 42px;
+            height: 4.5px;
+            background: var(--text-secondary);
+            border-radius: var(--radius-pill);
+            margin: 0 auto 22px;
+            opacity: 0.45;
+        }
+
+        .sheet-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            text-align: center;
+            letter-spacing: -0.3px;
+            transition: color 0.5s ease;
+        }
+
+        .sheet-option {
+            padding: 15px 18px;
+            border-radius: var(--radius-md);
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+            border: 1px solid var(--border-light);
+            background: var(--glass-input-bg);
+        }
+
+        .sheet-option:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-strong);
+            transform: translateX(2px);
+        }
+
+        .sheet-option.selected {
+            background: var(--primary-light);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: var(--primary-bright);
+        }
+
+        body.light-mode .sheet-option.selected {
+            color: var(--primary-dark);
+        }
+
+        .stats-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.94);
+            background: var(--glass-bg-elevated);
+            backdrop-filter: blur(32px) saturate(190%);
+            -webkit-backdrop-filter: blur(32px) saturate(190%);
+            width: 90%;
+            max-width: 410px;
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            border: 1px solid var(--glass-border-strong);
+            box-shadow: var(--shadow-glass-lg);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .stats-open .stats-modal {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .stats-header h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            transition: color 0.5s ease;
+        }
+
+        .btn-close {
+            background: var(--glass-input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-close:hover {
+            background: var(--danger-bg);
+            border-color: rgba(239, 68, 68, 0.35);
+            color: var(--danger);
+        }
+
+        .stats-group-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            font-weight: 800;
+            margin: 16px 0 10px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 6px;
+            letter-spacing: 0.6px;
+            transition: border-color 0.5s ease, color 0.5s ease;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.5s ease;
+        }
+
+        .stats-row strong {
+            color: var(--primary-bright);
+            font-weight: 800;
+            transition: filter 0.35s ease, color 0.5s ease;
+        }
+
+        body.light-mode .stats-row strong {
+            color: var(--primary-dark);
+        }
+
+        /* Diálogos Customizados */
+        .custom-dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.94);
+            background: var(--glass-bg-elevated);
+            backdrop-filter: blur(32px) saturate(195%);
+            -webkit-backdrop-filter: blur(32px) saturate(195%);
+            width: 88%;
+            max-width: 340px;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--glass-border-strong);
+            box-shadow: var(--shadow-glass-lg);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            text-align: center;
+        }
+
+        .dialog-open .custom-dialog {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .custom-dialog h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            transition: color 0.5s ease;
+        }
+
+        .custom-dialog p {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+            line-height: 1.45;
+            transition: color 0.5s ease;
+        }
+
+        .dialog-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-dialog {
+            flex: 1;
+            padding: 13px 16px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.22s ease, background-color 0.25s ease, filter 0.25s ease;
+            font-size: 0.92rem;
+        }
+
+        .btn-cancel {
+            background: var(--glass-input-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-cancel:hover {
+            background: var(--glass-bg-hover);
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 18px -4px var(--primary-glow);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-1.5px);
+            filter: brightness(1.06);
+        }
+
+        .btn-confirm.danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 6px 18px -4px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-confirm.danger:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1.5px);
+        }
+
+        /* ==========================================================================
+           DESKTOP LAYOUT (>= 850px)
+           ========================================================================== */
         @media (min-width: 850px) {
-            .app-container { max-width: 1300px; padding: 40px 32px; }
-            .app-layout { flex-direction: row; align-items: flex-start; gap: 40px; }
-            .left-panel { width: 420px; flex-shrink: 0; position: sticky; top: 40px; display: flex; flex-direction: column; gap: 24px; }
-            .right-panel { flex: 1; background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 32px; min-height: calc(100vh - 80px); }
-            .stats-grid { margin-bottom: 0; }
-            .app-header { padding-top: 0; }
-            .bottom-sheet { top: 50%; left: 50%; bottom: auto; right: auto; width: 450px; transform: translate(-50%, -50%) scale(0.95); border-radius: var(--radius-xl); border: 1px solid var(--border-light); opacity: 0; visibility: hidden; padding: 32px; }
-            .modal-open .bottom-sheet { transform: translate(-50%, -50%) scale(1); opacity: 1; visibility: visible; }
-            .sheet-handle { display: none; }
+            .app-container {
+                max-width: 1300px;
+                padding: 36px 32px;
+            }
+
+            .app-layout {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 36px;
+            }
+
+            .left-panel {
+                width: 420px;
+                flex-shrink: 0;
+                position: sticky;
+                top: 36px;
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+            }
+
+            .right-panel {
+                flex: 1;
+                background: var(--glass-bg);
+                backdrop-filter: var(--glass-blur);
+                -webkit-backdrop-filter: var(--glass-blur);
+                border: 1px solid var(--glass-border);
+                box-shadow: var(--shadow-glass-lg);
+                border-radius: var(--radius-xl);
+                padding: 30px;
+                min-height: calc(100vh - 72px);
+                transition: var(--transition-glass);
+            }
+
+            .stats-grid {
+                margin-bottom: 0;
+            }
+
+            .app-header {
+                padding-top: 0;
+            }
+
+            .bottom-sheet {
+                top: 50%;
+                left: 50%;
+                bottom: auto;
+                right: auto;
+                width: 450px;
+                transform: translate(-50%, -50%) scale(0.94);
+                border-radius: var(--radius-xl);
+                border: 1px solid var(--glass-border-strong);
+                opacity: 0;
+                visibility: hidden;
+                padding: 30px;
+            }
+
+            .modal-open .bottom-sheet {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .sheet-handle {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Camadas ambientes suaves para refração Liquid Glass -->
+    <div class="liquid-ambient" aria-hidden="true">
+        <div class="liquid-orb liquid-orb--1"></div>
+        <div class="liquid-orb liquid-orb--2"></div>
+        <div class="liquid-orb liquid-orb--3"></div>
+    </div>
+
     <div class="app-container">
         <div class="app-layout">
-            
+
             <div class="left-panel">
                 <header class="app-header">
                     <h1>💼 Diárias</h1>
@@ -226,7 +1462,11 @@
                             <label class="form-label">Data do Serviço</label>
                             <div class="input-wrapper">
                                 <span class="input-icon">📅</span>
-                                <input type="date" id="data" class="form-control" required>
+                                <input type="hidden" id="data" required>
+                                <div id="customDateTrigger" class="custom-date-trigger" tabindex="0" role="button" aria-label="Selecionar data do serviço" onclick="abrirCalendario()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirCalendario();}">
+                                    <span id="customDateText">Selecione a data</span>
+                                    <span id="customDateBadge" class="date-trigger-badge">Hoje</span>
+                                </div>
                             </div>
                         </div>
 
@@ -243,8 +1483,9 @@
                             <label class="form-label">Valor Combinado (R$)</label>
                             <div class="input-wrapper">
                                 <span class="input-icon">💵</span>
-                                <input type="number" id="valor" class="form-control" step="0.01" placeholder="150,00" required>
+                                <input type="number" id="valor" class="form-control" inputmode="decimal" step="0.01" placeholder="150,00" required>
                             </div>
+                            <div class="quick-values-row" id="quickValuesRow"></div>
                         </div>
 
                         <button type="submit" class="btn-primary">
@@ -269,12 +1510,30 @@
 
                 <div id="listaContainer" class="list-container"></div>
             </div>
-            
+
         </div>
     </div>
 
     <div class="modal-overlay" onclick="fecharModais()"></div>
-    
+
+    <!-- Calendário Customizado Liquid Glass -->
+    <div class="calendar-modal" id="calendarModal" role="dialog" aria-modal="true" aria-label="Escolher Data">
+        <div class="calendar-header">
+            <button type="button" class="cal-nav-btn" onclick="mudarMesCalendario(-1)" title="Mês anterior">‹</button>
+            <div class="calendar-month-title" id="calMonthTitle">Dezembro 2026</div>
+            <button type="button" class="cal-nav-btn" onclick="mudarMesCalendario(1)" title="Próximo mês">›</button>
+        </div>
+        <div class="calendar-weekdays">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+        </div>
+        <div class="calendar-days-grid" id="calDaysGrid"></div>
+        <div class="calendar-footer">
+            <button type="button" class="cal-quick-btn" onclick="selecionarDataRelativa(-1)">Ontem</button>
+            <button type="button" class="cal-quick-btn" onclick="selecionarDataRelativa(0)">Hoje</button>
+            <button type="button" class="cal-close-btn" onclick="fecharCalendario()">Fechar</button>
+        </div>
+    </div>
+
     <div class="custom-dialog" id="customDialog">
         <h3 id="dialogTitle">Título</h3>
         <p id="dialogMessage">Mensagem</p>
@@ -298,60 +1557,94 @@
     <script>
         // ============ SISTEMA DE DIÁLOGOS CUSTOMIZADOS ============
         function showDialog(title, message, type = 'alert', onConfirm = null) {
-            fecharModais(); 
+            fecharModais();
             document.getElementById('dialogTitle').textContent = title;
             document.getElementById('dialogMessage').innerHTML = message;
-            
+
             const btnContainer = document.getElementById('dialogButtons');
-            
+
             if (type === 'confirm') {
                 btnContainer.innerHTML = `
                     <button class="btn-dialog btn-cancel" onclick="closeDialog()">Cancelar</button>
                     <button class="btn-dialog btn-confirm" id="btnDialogConfirm">Confirmar</button>
                 `;
-                document.getElementById('btnDialogConfirm').onclick = () => { closeDialog(); if(onConfirm) onConfirm(); };
+                document.getElementById('btnDialogConfirm').onclick = () => {
+                    closeDialog();
+                    if (onConfirm) onConfirm();
+                };
             } else if (type === 'danger') {
                 btnContainer.innerHTML = `
                     <button class="btn-dialog btn-cancel" onclick="closeDialog()">Cancelar</button>
                     <button class="btn-dialog btn-confirm danger" id="btnDialogConfirm">Excluir</button>
                 `;
-                document.getElementById('btnDialogConfirm').onclick = () => { closeDialog(); if(onConfirm) onConfirm(); };
-            } else { 
+                document.getElementById('btnDialogConfirm').onclick = () => {
+                    closeDialog();
+                    if (onConfirm) onConfirm();
+                };
+            } else {
                 btnContainer.innerHTML = `<button class="btn-dialog btn-confirm" onclick="closeDialog()">OK</button>`;
             }
-            
-            setTimeout(() => { document.body.classList.add('dialog-open'); }, 50);
+
+            setTimeout(() => {
+                document.body.classList.add('dialog-open');
+            }, 50);
         }
 
-        function closeDialog() { document.body.classList.remove('dialog-open'); }
-        function fecharModais() { 
+        function closeDialog() {
+            document.body.classList.remove('dialog-open');
+        }
+
+        function fecharCalendario() {
+            document.body.classList.remove('calendar-open');
+            const trigger = document.getElementById('customDateTrigger');
+            if (trigger) trigger.classList.remove('active');
+        }
+
+        function fecharModais() {
             document.body.classList.remove('modal-open');
             document.body.classList.remove('stats-open');
-            closeDialog(); 
+            fecharCalendario();
+            closeDialog();
         }
 
         // ============ SISTEMA DE TEMA E PRIVACIDADE ============
         const btnTheme = document.getElementById('btnThemeToggle');
+
         function carregarTema() {
-            if (localStorage.getItem('theme_diarias') === 'light') { document.body.classList.add('light-mode'); btnTheme.textContent = '🌙'; } 
-            else { document.body.classList.remove('light-mode'); btnTheme.textContent = '☀️'; }
+            if (localStorage.getItem('theme_diarias') === 'light') {
+                document.body.classList.add('light-mode');
+                btnTheme.textContent = '🌙';
+            } else {
+                document.body.classList.remove('light-mode');
+                btnTheme.textContent = '☀️';
+            }
         }
+
         function toggleTemaManual() {
             const isLightAgora = document.body.classList.toggle('light-mode');
             localStorage.setItem('theme_diarias', isLightAgora ? 'light' : 'dark');
             btnTheme.textContent = isLightAgora ? '🌙' : '☀️';
         }
+
         carregarTema();
 
         let privacyMode = localStorage.getItem('privacy_diarias') === 'true';
+
         function applyPrivacy() {
-            if (privacyMode) document.body.classList.add('privacy-active');
-            else document.body.classList.remove('privacy-active');
+            if (privacyMode) {
+                document.body.classList.add('privacy-active');
+            } else {
+                document.body.classList.remove('privacy-active');
+            }
         }
+
         function togglePrivacy(e) {
             if (e) e.stopPropagation();
-            privacyMode = !privacyMode; localStorage.setItem('privacy_diarias', privacyMode); applyPrivacy();
+            privacyMode = !privacyMode;
+            localStorage.setItem('privacy_diarias', privacyMode);
+            applyPrivacy();
         }
+
         applyPrivacy();
 
         // ============ LÓGICA PRINCIPAL ============
@@ -366,34 +1659,207 @@
         }));
 
         let filtroAtual = 'todos';
-        const nomesMeses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+        const nomesMeses = [
+            "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+            "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+        ];
+
         const formatCurrency = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        const formatShortDate = (dataStr) => { const [y, m, d] = dataStr.split('-'); return `${d}/${m}`; };
-        const getMonthYear = (dataStr) => { const [y, m] = dataStr.split('-'); return `${nomesMeses[parseInt(m) - 1]} ${y}`; };
-        const getDiaSemana = (dataStr) => { const dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']; return dias[new Date(dataStr + 'T12:00:00').getDay()]; };
+        const formatShortDate = (dataStr) => {
+            const [y, m, d] = dataStr.split('-');
+            return `${d}/${m}`;
+        };
+        const getMonthYear = (dataStr) => {
+            const [y, m] = dataStr.split('-');
+            return `${nomesMeses[parseInt(m) - 1]} ${y}`;
+        };
+        const getDiaSemana = (dataStr) => {
+            const dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            return dias[new Date(dataStr + 'T12:00:00').getDay()];
+        };
 
-        document.getElementById('data').valueAsDate = new Date();
-        function salvarDados() { localStorage.setItem('minhas_diarias_pro', JSON.stringify(diarias)); }
+        const toISODateLocal = (dateObj) => {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        };
 
-        // ============ SISTEMA DE SUGESTÕES ============
+        // ============ CALENDÁRIO CUSTOMIZADO LIQUID GLASS ============
+        let calViewYear = new Date().getFullYear();
+        let calViewMonth = new Date().getMonth();
+
+        function atualizarDisplayData(isoStr) {
+            const inputHidden = document.getElementById('data');
+            const textEl = document.getElementById('customDateText');
+            const badgeEl = document.getElementById('customDateBadge');
+
+            inputHidden.value = isoStr;
+            const [y, m, d] = isoStr.split('-');
+            textEl.textContent = `${d}/${m}/${y}`;
+
+            const hojeISO = toISODateLocal(new Date());
+            const ontemDate = new Date();
+            ontemDate.setDate(ontemDate.getDate() - 1);
+            const ontemISO = toISODateLocal(ontemDate);
+
+            if (isoStr === hojeISO) {
+                badgeEl.textContent = 'Hoje';
+            } else if (isoStr === ontemISO) {
+                badgeEl.textContent = 'Ontem';
+            } else {
+                badgeEl.textContent = getDiaSemana(isoStr);
+            }
+        }
+
+        function abrirCalendario() {
+            fecharModais();
+            const atualISO = document.getElementById('data').value || toISODateLocal(new Date());
+            const [y, m] = atualISO.split('-').map(Number);
+            calViewYear = y;
+            calViewMonth = m - 1;
+            renderizarCalendario();
+            document.getElementById('customDateTrigger').classList.add('active');
+            document.body.classList.add('calendar-open');
+        }
+
+        function mudarMesCalendario(delta) {
+            calViewMonth += delta;
+            if (calViewMonth < 0) {
+                calViewMonth = 11;
+                calViewYear--;
+            } else if (calViewMonth > 11) {
+                calViewMonth = 0;
+                calViewYear++;
+            }
+            renderizarCalendario();
+        }
+
+        function selecionarDataCalendario(isoStr) {
+            atualizarDisplayData(isoStr);
+            fecharCalendario();
+        }
+
+        function selecionarDataRelativa(offsetDias) {
+            const target = new Date();
+            target.setDate(target.getDate() + offsetDias);
+            const iso = toISODateLocal(target);
+            atualizarDisplayData(iso);
+            fecharCalendario();
+        }
+
+        function renderizarCalendario() {
+            const titleEl = document.getElementById('calMonthTitle');
+            const gridEl = document.getElementById('calDaysGrid');
+            titleEl.textContent = `${nomesMeses[calViewMonth]} ${calViewYear}`;
+
+            const primeiroDiaSemana = new Date(calViewYear, calViewMonth, 1).getDay();
+            const totalDiasMes = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+            const selecionadoISO = document.getElementById('data').value;
+            const hojeISO = toISODateLocal(new Date());
+
+            // Datas que já possuem lançamentos registrados
+            const datasComRegistro = new Set(diarias.map(d => d.data));
+
+            let html = '';
+            for (let i = 0; i < primeiroDiaSemana; i++) {
+                html += `<div class="cal-day-btn empty"></div>`;
+            }
+
+            for (let dia = 1; dia <= totalDiasMes; dia++) {
+                const mStr = String(calViewMonth + 1).padStart(2, '0');
+                const dStr = String(dia).padStart(2, '0');
+                const iso = `${calViewYear}-${mStr}-${dStr}`;
+
+                const classes = ['cal-day-btn'];
+                if (iso === hojeISO) classes.push('today');
+                if (iso === selecionadoISO) classes.push('selected');
+
+                const dot = datasComRegistro.has(iso) ? `<span class="cal-day-dot"></span>` : '';
+                html += `<button type="button" class="${classes.join(' ')}" onclick="selecionarDataCalendario('${iso}')"><span>${dia}</span>${dot}</button>`;
+            }
+
+            gridEl.innerHTML = html;
+        }
+
+        atualizarDisplayData(toISODateLocal(new Date()));
+
+        function salvarDados() {
+            localStorage.setItem('minhas_diarias_pro', JSON.stringify(diarias));
+        }
+
+        // ============ CHIPS RÁPIDOS DE VALOR & SUGESTÕES ============
+        function renderizarChipsValores() {
+            const row = document.getElementById('quickValuesRow');
+            if (!row) return;
+
+            // Pega os últimos valores únicos usados ou valores padrão
+            const valoresUnicos = [...new Set(diarias.map(d => d.valor).filter(v => v > 0))].slice(0, 4);
+            const presets = valoresUnicos.length > 0 ? valoresUnicos : [100, 150, 200, 250];
+
+            row.innerHTML = presets.map(val => {
+                const label = `R$ ${val.toFixed(0)}`;
+                return `<button type="button" class="quick-chip" onclick="aplicarValorRapido(${val})">${label}</button>`;
+            }).join('');
+        }
+
+        function aplicarValorRapido(val) {
+            const inputValor = document.getElementById('valor');
+            inputValor.value = val.toFixed(2);
+            inputValor.focus();
+        }
+
         const inputAtividade = document.getElementById('atividade');
         const boxSugestoes = document.getElementById('sugestoesContainer');
-        function getCategoriasUnicas() { return [...new Set(diarias.map(d => d.atividade.trim()))].filter(Boolean).sort(); }
+
+        function getCategoriasUnicas() {
+            return [...new Set(diarias.map(d => d.atividade.trim()))].filter(Boolean).sort();
+        }
+
         function renderizarSugestoes(filtro = '') {
             const filtradas = getCategoriasUnicas().filter(c => c.toLowerCase().includes(filtro.toLowerCase()));
-            if (filtradas.length === 0) return boxSugestoes.style.display = 'none';
+            if (filtradas.length === 0) {
+                boxSugestoes.style.display = 'none';
+                return;
+            }
             let html = '';
-            filtradas.forEach(cat => { html += `<div class="sugestao-item" onclick="selecionarSugestao('${cat}')">${cat}</div>`; });
-            boxSugestoes.innerHTML = html; boxSugestoes.style.display = 'block';
+            filtradas.forEach(cat => {
+                const safeCat = cat.replace(/'/g, "\\'");
+                const qtd = diarias.filter(d => d.atividade.trim() === cat).length;
+                html += `
+                    <div class="sugestao-item" onclick="selecionarSugestao('${safeCat}')">
+                        <span>🏷️ ${cat}</span>
+                        <span class="sugestao-count">${qtd}x</span>
+                    </div>
+                `;
+            });
+            boxSugestoes.innerHTML = html;
+            boxSugestoes.style.display = 'block';
         }
-        function selecionarSugestao(valor) { inputAtividade.value = valor; boxSugestoes.style.display = 'none'; inputAtividade.focus(); }
-        inputAtividade.addEventListener('focus', (e) => { renderizarSugestoes(e.target.value); });
-        inputAtividade.addEventListener('input', (e) => { renderizarSugestoes(e.target.value); });
-        document.addEventListener('click', (e) => { if (e.target !== inputAtividade && e.target !== boxSugestoes) boxSugestoes.style.display = 'none'; });
 
-        // ============ AÇÕES DE DIÁRIAS (COM DIÁLOGO CUSTOMIZADO) ============
+        function selecionarSugestao(valor) {
+            inputAtividade.value = valor;
+            boxSugestoes.style.display = 'none';
+            inputAtividade.focus();
+        }
+
+        inputAtividade.addEventListener('focus', (e) => {
+            renderizarSugestoes(e.target.value);
+        });
+
+        inputAtividade.addEventListener('input', (e) => {
+            renderizarSugestoes(e.target.value);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target !== inputAtividade && e.target !== boxSugestoes) {
+                boxSugestoes.style.display = 'none';
+            }
+        });
+
+        // ============ AÇÕES DE DIÁRIAS ============
         function adicionarDiaria(diaria) {
-            diarias.push(diaria); 
+            diarias.push(diaria);
             diarias.sort((a, b) => new Date(b.data) - new Date(a.data));
             salvarDados();
         }
@@ -403,37 +1869,47 @@
             if (!item) return;
             const titulo = item.recebido ? "Voltar para Pendente?" : "Marcar como Recebido?";
             const msg = `Deseja alterar o status do serviço <b>${item.atividade}</b> de ${formatCurrency(item.valor)}?`;
-            
+
             showDialog(titulo, msg, 'confirm', () => {
                 item.recebido = !item.recebido;
-                salvarDados(); renderizarApp();
+                salvarDados();
+                renderizarApp();
             });
         }
 
         function confirmarDeletarDiaria(id) {
             showDialog("Excluir Serviço?", "Esta ação não pode ser desfeita. Tem certeza que deseja apagar?", "danger", () => {
                 diarias = diarias.filter(d => d.id !== id);
-                salvarDados(); renderizarApp();
+                salvarDados();
+                renderizarApp();
             });
         }
 
         function calcularEstatisticas() {
-            const hoje = new Date(); const mesAtual = hoje.toISOString().slice(0, 7);
-            let totalMes = 0; let totalPendente = 0; let totalRecebidoMes = 0;
+            const hoje = new Date();
+            const mesAtual = hoje.toISOString().slice(0, 7);
+            let totalMes = 0;
+            let totalPendente = 0;
+            let totalRecebidoMes = 0;
             const diariasMesAtual = diarias.filter(d => d.data.startsWith(mesAtual));
-            
+
             diarias.forEach(d => {
-                if (d.data.startsWith(mesAtual)) { totalMes += d.valor; if (d.recebido) totalRecebidoMes += d.valor; }
+                if (d.data.startsWith(mesAtual)) {
+                    totalMes += d.valor;
+                    if (d.recebido) totalRecebidoMes += d.valor;
+                }
                 if (!d.recebido) totalPendente += d.valor;
             });
 
             const ultimoDia = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate();
-            return { 
-                totalMes, totalPendente, totalRecebidoMes, 
-                diasRestantes: ultimoDia - hoje.getDate(), 
-                qtdPendentesGlobais: diarias.filter(d => !d.recebido).length, 
-                countDiariasMes: diariasMesAtual.length, 
-                diasTrabalhadosMes: new Set(diariasMesAtual.map(d => d.data)).size 
+            return {
+                totalMes,
+                totalPendente,
+                totalRecebidoMes,
+                diasRestantes: ultimoDia - hoje.getDate(),
+                qtdPendentesGlobais: diarias.filter(d => !d.recebido).length,
+                countDiariasMes: diariasMesAtual.length,
+                diasTrabalhadosMes: new Set(diariasMesAtual.map(d => d.data)).size
             };
         }
 
@@ -444,50 +1920,64 @@
             document.getElementById('tendenciaMes').textContent = `📅 ${stats.diasRestantes} dias para o fim do mês`;
             document.getElementById('diasRestantes').textContent = `📋 ${stats.qtdPendentesGlobais} diárias pendentes`;
             document.getElementById('contadorDiarias').textContent = `${diarias.length} diárias`;
+            renderizarChipsValores();
             renderizarLista();
         }
 
         function renderizarLista() {
             const container = document.getElementById('listaContainer');
-            let diariasFiltradas = filtroAtual !== 'todos' ? diarias.filter(d => d.data.startsWith(filtroAtual)) : diarias;
+            const diariasFiltradas = filtroAtual !== 'todos'
+                ? diarias.filter(d => d.data.startsWith(filtroAtual))
+                : diarias;
 
             if (diariasFiltradas.length === 0) {
-                container.innerHTML = `<div style="text-align:center; padding:60px 20px; color:var(--text-secondary);"><div style="font-size:3.5rem; margin-bottom:16px;">📭</div><div style="font-size:1.1rem; font-weight:700;">Nenhum registro encontrado</div></div>`;
+                container.innerHTML = `
+                    <div style="text-align:center; padding:60px 20px; color:var(--text-secondary);">
+                        <div style="font-size:3.5rem; margin-bottom:16px;">📭</div>
+                        <div style="font-size:1.1rem; font-weight:700;">Nenhum registro encontrado</div>
+                    </div>
+                `;
                 return;
             }
 
             const agrupado = {};
             diariasFiltradas.forEach(d => {
                 const chave = d.data.slice(0, 7);
-                if (!agrupado[chave]) agrupado[chave] = { label: getMonthYear(d.data).split(' ')[0], itens: [], total: 0 };
-                agrupado[chave].itens.push(d); agrupado[chave].total += d.valor;
+                if (!agrupado[chave]) {
+                    agrupado[chave] = { label: getMonthYear(d.data).split(' ')[0], itens: [], total: 0 };
+                }
+                agrupado[chave].itens.push(d);
+                agrupado[chave].total += d.valor;
             });
 
             container.innerHTML = '';
-            // Meses ordenados do mais recente para o mais antigo
             Object.keys(agrupado).sort((a, b) => b.localeCompare(a)).forEach(chave => {
                 const grupo = agrupado[chave];
                 const monthSection = document.createElement('div');
-                monthSection.innerHTML = `<div class="month-header"><span class="month-name">${grupo.label}</span><span class="month-total hideable-value">Total ${grupo.label} ${grupo.total.toFixed(2).replace('.', ',')}</span></div>`;
-                
-                // ORDENAÇÃO: Mais recentes no topo (b.data - a.data)
-                grupo.itens.sort((a, b) => new Date(b.data) - new Date(a.data)).forEach(item => { 
-                    monthSection.appendChild(criarElementoDiaria(item)); 
+                monthSection.innerHTML = `
+                    <div class="month-header">
+                        <span class="month-name">${grupo.label}</span>
+                        <span class="month-total hideable-value">Total ${grupo.label} ${grupo.total.toFixed(2).replace('.', ',')}</span>
+                    </div>
+                `;
+
+                grupo.itens.sort((a, b) => new Date(b.data) - new Date(a.data)).forEach(item => {
+                    monthSection.appendChild(criarElementoDiaria(item));
                 });
                 container.appendChild(monthSection);
             });
         }
 
         function criarElementoDiaria(item) {
-            const div = document.createElement('div'); div.className = `list-item-clean`;
-            
-            // COR VERDE SUAVE: Se pago, usa a cor primária (verde), senão usa a cor normal do texto
-            const textColor = item.recebido ? 'var(--primary)' : 'var(--text-primary)';
-            const textDecor = item.recebido ? 'text-decoration: line-through; opacity: 0.8;' : '';
+            const div = document.createElement('div');
+            div.className = 'list-item-clean';
+
+            const textColor = item.recebido ? 'var(--primary-bright)' : 'var(--text-primary)';
+            const textDecor = item.recebido ? 'text-decoration: line-through; opacity: 0.82;' : '';
 
             div.innerHTML = `
                 <div class="text-content" onclick="confirmarToggleStatus(${item.id})">
-                    <span style="color: var(--text-secondary); min-width: 45px;">${formatShortDate(item.data)}</span> 
+                    <span style="color: var(--text-secondary); min-width: 45px;">${formatShortDate(item.data)}</span>
                     <span style="color: var(--text-secondary);"> - </span>
                     <span style="color: ${textColor}; ${textDecor}">${item.atividade}</span>
                     <span style="margin-left: 2px; color: ${textColor}; ${textDecor}" class="item-value hideable-value">${item.valor.toFixed(2).replace('.', ',')}</span>
@@ -500,20 +1990,27 @@
 
         async function copiarLista() {
             let texto = "";
-            let diariasFiltradas = filtroAtual !== 'todos' ? diarias.filter(d => d.data.startsWith(filtroAtual)) : diarias;
+            const diariasFiltradas = filtroAtual !== 'todos'
+                ? diarias.filter(d => d.data.startsWith(filtroAtual))
+                : diarias;
 
-            if (diariasFiltradas.length === 0) return showDialog("Opa!", "Não há nada para copiar neste mês.", "alert");
+            if (diariasFiltradas.length === 0) {
+                return showDialog("Opa!", "Não há nada para copiar neste mês.", "alert");
+            }
 
             const agrupado = {};
             diariasFiltradas.forEach(d => {
                 const chave = d.data.slice(0, 7);
-                if (!agrupado[chave]) agrupado[chave] = { label: getMonthYear(d.data).split(' ')[0], itens: [], total: 0 };
-                agrupado[chave].itens.push(d); agrupado[chave].total += d.valor;
+                if (!agrupado[chave]) {
+                    agrupado[chave] = { label: getMonthYear(d.data).split(' ')[0], itens: [], total: 0 };
+                }
+                agrupado[chave].itens.push(d);
+                agrupado[chave].total += d.valor;
             });
 
             Object.keys(agrupado).sort((a, b) => b.localeCompare(a)).forEach(chave => {
-                const grupo = agrupado[chave]; texto += `${grupo.label}\n\n`;
-                // ORDENAÇÃO: Mais recentes no topo também na cópia (b.data - a.data)
+                const grupo = agrupado[chave];
+                texto += `${grupo.label}\n\n`;
                 grupo.itens.sort((a, b) => new Date(b.data) - new Date(a.data)).forEach(item => {
                     const check = item.recebido ? ' ✅' : '';
                     texto += `${formatShortDate(item.data)} - ${item.atividade} ${item.valor.toFixed(2).replace('.', ',')}${check}\n`;
@@ -522,7 +2019,16 @@
             });
 
             try {
-                await navigator.clipboard.writeText(texto.trim());
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(texto.trim());
+                } else {
+                    const tempArea = document.createElement('textarea');
+                    tempArea.value = texto.trim();
+                    document.body.appendChild(tempArea);
+                    tempArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempArea);
+                }
                 showDialog("Sucesso! 📋", "A lista foi copiada.<br>Abra o WhatsApp e cole a mensagem.", "alert");
             } catch (err) {
                 showDialog("Erro ao Copiar", "Não foi possível copiar automaticamente. O aplicativo pode estar bloqueando a ação.", "alert");
@@ -535,7 +2041,6 @@
             const totalGeral = diarias.reduce((sum, d) => sum + d.valor, 0);
             const mediaDiaria = diarias.length > 0 ? totalGeral / diarias.length : 0;
             const totalRecebido = diarias.filter(d => d.recebido).reduce((sum, d) => sum + d.valor, 0);
-            const diasTotaisTrabalhados = new Set(diarias.map(d => d.data)).size;
 
             document.getElementById('statsModalBody').innerHTML = `
                 <div class="stats-group-title">Neste Mês</div>
@@ -555,15 +2060,28 @@
 
         function mostrarPendentes() {
             document.getElementById('statsModalTitle').textContent = '⏳ Valores A Receber';
-            // ORDENAÇÃO: Mais recentes no topo (b.data - a.data)
-            const pendentes = diarias.filter(d => !d.recebido).sort((a, b) => new Date(b.data) - new Date(a.data));
+            const pendentes = diarias
+                .filter(d => !d.recebido)
+                .sort((a, b) => new Date(b.data) - new Date(a.data));
 
             if (pendentes.length === 0) {
-                document.getElementById('statsModalBody').innerHTML = `<div style="text-align:center; padding: 20px; color: var(--text-secondary);">Tudo em dia! 🎉 Nenhuma diária pendente.</div>`;
+                document.getElementById('statsModalBody').innerHTML = `
+                    <div style="text-align:center; padding: 20px; color: var(--text-secondary);">
+                        Tudo em dia! 🎉 Nenhuma diária pendente.
+                    </div>
+                `;
             } else {
                 let html = '<div style="max-height: 60vh; overflow-y: auto;">';
                 pendentes.forEach(d => {
-                    html += `<div class="stats-row" style="border-bottom: 1px solid var(--border-light); padding-bottom: 8px; margin-bottom: 8px;"><div style="display: flex; flex-direction: column;"><span style="font-size: 0.85rem; color: var(--text-secondary);">${formatShortDate(d.data)} - ${getDiaSemana(d.data)}</span><span style="font-weight: 600;">${d.atividade}</span></div><strong style="color: var(--warning); display:flex; align-items:center;" class="hideable-value">${formatCurrency(d.valor)}</strong></div>`;
+                    html += `
+                        <div class="stats-row" style="border-bottom: 1px solid var(--border-light); padding-bottom: 8px; margin-bottom: 8px;">
+                            <div style="display: flex; flex-direction: column;">
+                                <span style="font-size: 0.85rem; color: var(--text-secondary);">${formatShortDate(d.data)} - ${getDiaSemana(d.data)}</span>
+                                <span style="font-weight: 600;">${d.atividade}</span>
+                            </div>
+                            <strong style="color: var(--warning); display:flex; align-items:center;" class="hideable-value">${formatCurrency(d.valor)}</strong>
+                        </div>
+                    `;
                 });
                 html += '</div>';
                 document.getElementById('statsModalBody').innerHTML = html;
@@ -572,114 +2090,185 @@
         }
 
         function mostrarResumoServico(nomeServico) {
-            fecharModais(); document.getElementById('statsModalTitle').textContent = '🏷️ Detalhes da Categoria';
+            fecharModais();
+            document.getElementById('statsModalTitle').textContent = '🏷️ Detalhes da Categoria';
             const relatoriosDoServico = diarias.filter(d => d.atividade.trim() === nomeServico);
             const totalBruto = relatoriosDoServico.reduce((sum, d) => sum + d.valor, 0);
             const totalRecebido = relatoriosDoServico.filter(d => d.recebido).reduce((sum, d) => sum + d.valor, 0);
             const totalPendente = totalBruto - totalRecebido;
             const diasTrabalhados = new Set(relatoriosDoServico.map(d => d.data)).size;
 
-            // ORDENAÇÃO: Mais recentes no topo (b.data - a.data)
-            const pendentes = relatoriosDoServico.filter(d => !d.recebido).sort((a,b) => new Date(b.data) - new Date(a.data));
+            const pendentes = relatoriosDoServico
+                .filter(d => !d.recebido)
+                .sort((a, b) => new Date(b.data) - new Date(a.data));
+
             let pendentesHtml = '';
-            if(pendentes.length === 0) { pendentesHtml = '<div style="text-align:center; color: var(--text-secondary); font-size:0.9rem; margin-top: 10px;">Nenhuma diária pendente! 🎉</div>'; } else {
+            if (pendentes.length === 0) {
+                pendentesHtml = '<div style="text-align:center; color: var(--text-secondary); font-size:0.9rem; margin-top: 10px;">Nenhuma diária pendente! 🎉</div>';
+            } else {
                 pendentesHtml = '<div style="max-height: 25vh; overflow-y: auto;">';
-                pendentes.forEach(d => { pendentesHtml += `<div class="stats-row" style="font-weight: normal; font-size: 0.9rem; border-bottom: 1px solid var(--border-light); padding-bottom: 4px;"><span>${formatShortDate(d.data)} - ${getDiaSemana(d.data)}</span><strong style="color: var(--warning)" class="hideable-value">${formatCurrency(d.valor)}</strong></div>`; });
+                pendentes.forEach(d => {
+                    pendentesHtml += `
+                        <div class="stats-row" style="font-weight: normal; font-size: 0.9rem; border-bottom: 1px solid var(--border-light); padding-bottom: 4px;">
+                            <span>${formatShortDate(d.data)} - ${getDiaSemana(d.data)}</span>
+                            <strong style="color: var(--warning)" class="hideable-value">${formatCurrency(d.valor)}</strong>
+                        </div>
+                    `;
+                });
                 pendentesHtml += '</div>';
             }
 
             document.getElementById('statsModalBody').innerHTML = `
-                <div style="text-align:center; margin-bottom: 20px;"><h3 style="font-size: 1.4rem; color: var(--text-primary);">${nomeServico}</h3></div>
+                <div style="text-align:center; margin-bottom: 20px;">
+                    <h3 style="font-size: 1.4rem; color: var(--text-primary);">${nomeServico}</h3>
+                </div>
                 <div class="stats-group-title">Resumo Financeiro</div>
                 <div class="stats-row"><span>💰 Total Histórico:</span> <strong class="hideable-value">${formatCurrency(totalBruto)}</strong></div>
                 <div class="stats-row"><span>✅ Já Recebido:</span> <strong class="hideable-value">${formatCurrency(totalRecebido)}</strong></div>
                 <div class="stats-row"><span>📅 Trabalhado:</span> <strong>${diasTrabalhados} dias totais</strong></div>
-                <div class="stats-group-title" style="margin-top: 20px; border-bottom: 2px solid var(--warning); padding-bottom: 4px; color: var(--text-primary);">⏳ Faltam Receber: <span class="hideable-value">${formatCurrency(totalPendente)}</span></div>
+                <div class="stats-group-title" style="margin-top: 20px; border-bottom: 2px solid var(--warning); padding-bottom: 4px; color: var(--text-primary);">
+                    ⏳ Faltam Receber: <span class="hideable-value">${formatCurrency(totalPendente)}</span>
+                </div>
                 ${pendentesHtml}
             `;
-            setTimeout(() => { document.body.classList.add('stats-open'); }, 100);
+            setTimeout(() => {
+                document.body.classList.add('stats-open');
+            }, 100);
         }
 
-        function setFiltro(valor, label) { filtroAtual = valor; document.getElementById('filtroLabel').textContent = label; fecharModais(); renderizarApp(); }
+        function setFiltro(valor, label) {
+            filtroAtual = valor;
+            document.getElementById('filtroLabel').textContent = label;
+            fecharModais();
+            renderizarApp();
+        }
 
         function abrirBottomSheet(tipo) {
-            const titleEl = document.getElementById('sheetTitle'); const container = document.getElementById('sheetOptions');
-            const meses = new Map(); diarias.forEach(d => { const chave = d.data.slice(0, 7); if (!meses.has(chave)) meses.set(chave, getMonthYear(d.data)); });
+            const titleEl = document.getElementById('sheetTitle');
+            const container = document.getElementById('sheetOptions');
+            const meses = new Map();
+            diarias.forEach(d => {
+                const chave = d.data.slice(0, 7);
+                if (!meses.has(chave)) meses.set(chave, getMonthYear(d.data));
+            });
+
             let html = '';
 
             if (tipo === 'filtro') {
                 titleEl.textContent = 'Filtrar por período';
-                html += `<div class="sheet-option ${filtroAtual === 'todos' ? 'selected' : ''}" onclick="setFiltro('todos', 'Meses')"><span>📅 Meses</span> <span style="font-size: 0.85rem; opacity: 0.8;">${diarias.length} itens</span></div>`;
+                html += `
+                    <div class="sheet-option ${filtroAtual === 'todos' ? 'selected' : ''}" onclick="setFiltro('todos', 'Meses')">
+                        <span>📅 Meses</span>
+                        <span style="font-size: 0.85rem; opacity: 0.8;">${diarias.length} itens</span>
+                    </div>
+                `;
                 Array.from(meses.entries()).sort((a, b) => b[0].localeCompare(a[0])).forEach(([chave, label]) => {
                     const count = diarias.filter(d => d.data.startsWith(chave)).length;
-                    html += `<div class="sheet-option ${filtroAtual === chave ? 'selected' : ''}" onclick="setFiltro('${chave}', '${label}')"><span>${label}</span> <span style="font-size: 0.85rem; opacity: 0.8;">${count} itens</span></div>`;
+                    html += `
+                        <div class="sheet-option ${filtroAtual === chave ? 'selected' : ''}" onclick="setFiltro('${chave}', '${label}')">
+                            <span>${label}</span>
+                            <span style="font-size: 0.85rem; opacity: 0.8;">${count} itens</span>
+                        </div>
+                    `;
                 });
             } else if (tipo === 'exportar') {
                 titleEl.textContent = 'Gerar Relatório de qual período?';
-                html += `<div class="sheet-option" onclick="gerarComprovante('todos', 'Relatório Geral')"><span>📑 Relatório Completo</span> <span style="font-size: 0.85rem; opacity: 0.8;">${diarias.length} itens</span></div>`;
+                html += `
+                    <div class="sheet-option" onclick="gerarComprovante('todos', 'Relatório Geral')">
+                        <span>📑 Relatório Completo</span>
+                        <span style="font-size: 0.85rem; opacity: 0.8;">${diarias.length} itens</span>
+                    </div>
+                `;
                 Array.from(meses.entries()).sort((a, b) => b[0].localeCompare(a[0])).forEach(([chave, label]) => {
                     const count = diarias.filter(d => d.data.startsWith(chave)).length;
-                    html += `<div class="sheet-option" onclick="gerarComprovante('${chave}', '${label}')"><span>📅 ${label}</span> <span style="font-size: 0.85rem; opacity: 0.8;">${count} itens</span></div>`;
+                    html += `
+                        <div class="sheet-option" onclick="gerarComprovante('${chave}', '${label}')">
+                            <span>📅 ${label}</span>
+                            <span style="font-size: 0.85rem; opacity: 0.8;">${count} itens</span>
+                        </div>
+                    `;
                 });
             } else if (tipo === 'servicos') {
                 titleEl.textContent = 'Escolha o Serviço';
                 const categoriasUnicas = getCategoriasUnicas();
-                if (categoriasUnicas.length === 0) { html = `<div style="text-align:center; padding: 20px; color: var(--text-secondary);">Nenhum serviço registrado ainda.</div>`; } else {
+                if (categoriasUnicas.length === 0) {
+                    html = `<div style="text-align:center; padding: 20px; color: var(--text-secondary);">Nenhum serviço registrado ainda.</div>`;
+                } else {
                     categoriasUnicas.forEach(cat => {
                         const count = diarias.filter(d => d.atividade.trim() === cat).length;
-                        html += `<div class="sheet-option" onclick="mostrarResumoServico('${cat}')"><span>🏷️ ${cat}</span> <span style="font-size: 0.85rem; opacity: 0.8;">${count} registros totais</span></div>`;
+                        const safeCat = cat.replace(/'/g, "\\'");
+                        html += `
+                            <div class="sheet-option" onclick="mostrarResumoServico('${safeCat}')">
+                                <span>🏷️ ${cat}</span>
+                                <span style="font-size: 0.85rem; opacity: 0.8;">${count} registros totais</span>
+                            </div>
+                        `;
                     });
                 }
             }
-            container.innerHTML = html; document.body.classList.add('modal-open');
+
+            container.innerHTML = html;
+            document.body.classList.add('modal-open');
         }
 
         // ============ COMPROVANTE VISUAL ============
         function gerarComprovante(periodoChave, periodoLabel) {
-            fecharModais(); 
+            fecharModais();
             let dadosExportacao = diarias;
-            if (periodoChave !== 'todos') { dadosExportacao = diarias.filter(d => d.data.startsWith(periodoChave)); }
-            if (dadosExportacao.length === 0) return showDialog("Opa!", "Não há diárias registradas para este período.", "alert");
+            if (periodoChave !== 'todos') {
+                dadosExportacao = diarias.filter(d => d.data.startsWith(periodoChave));
+            }
+            if (dadosExportacao.length === 0) {
+                return showDialog("Opa!", "Não há diárias registradas para este período.", "alert");
+            }
 
             const totalGeral = dadosExportacao.reduce((sum, d) => sum + d.valor, 0);
             const totalRecebido = dadosExportacao.filter(d => d.recebido).reduce((sum, d) => sum + d.valor, 0);
             const totalPendente = totalGeral - totalRecebido;
 
             let listaHtml = '';
-            // ORDENAÇÃO: Mais recentes no topo (b.data - a.data)
             dadosExportacao.sort((a, b) => new Date(b.data) - new Date(a.data)).forEach(d => {
                 const iconeStatus = d.recebido ? '✅' : '⏳';
-                listaHtml += `<div style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(0,0,0,0.2); padding: 6px 0;"><span style="flex:1; padding-right: 10px;">${formatShortDate(d.data)} - ${d.atividade}</span><span style="white-space: nowrap; font-weight: bold;" class="hideable-value">${formatCurrency(d.valor)} <span style="font-size:0.8rem">${iconeStatus}</span></span></div>`;
+                listaHtml += `
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(0,0,0,0.2); padding: 6px 0;">
+                        <span style="flex:1; padding-right: 10px;">${formatShortDate(d.data)} - ${d.atividade}</span>
+                        <span style="white-space: nowrap; font-weight: bold;" class="hideable-value">${formatCurrency(d.valor)} <span style="font-size:0.8rem">${iconeStatus}</span></span>
+                    </div>
+                `;
             });
 
             document.getElementById('statsModalTitle').textContent = '📄 Relatório Formatado';
             document.getElementById('statsModalBody').innerHTML = `
-                <div style="background: #ffffff; color: #000000; padding: 18px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 0.85rem; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); max-height: 55vh; overflow-y: auto;">
-                    <div style="text-align: center; font-weight: bold; font-size: 1.1rem; margin-bottom: 4px;">RELATÓRIO DE DIÁRIAS</div>
-                    <div style="text-align: center; margin-bottom: 16px; text-transform: uppercase; font-weight: bold;">[ ${periodoLabel} ]</div>
-                    
-                    <div style="border-top: 2px dashed #000; border-bottom: 2px dashed #000; padding: 10px 0; margin-bottom: 12px; font-size: 0.95rem;">
-                        <div style="display:flex; justify-content:space-between; margin-bottom: 4px;"><span>FATURAMENTO:</span> <strong class="hideable-value">${formatCurrency(totalGeral)}</strong></div>
-                        <div style="display:flex; justify-content:space-between; margin-bottom: 4px;"><span>RECEBIDO:</span> <strong style="color: #059669;" class="hideable-value">${formatCurrency(totalRecebido)}</strong></div>
-                        <div style="display:flex; justify-content:space-between;"><span>A RECEBER:</span> <strong style="color: #ef4444;" class="hideable-value">${formatCurrency(totalPendente)}</strong></div>
+                <div style="background: rgba(255, 255, 255, 0.94); color: #0f172a; padding: 20px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.8); font-family: 'Inter', -apple-system, sans-serif; font-size: 0.86rem; box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 8px 24px rgba(0,0,0,0.12); max-height: 55vh; overflow-y: auto;">
+                    <div style="text-align: center; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.2px; margin-bottom: 4px; color: #0f172a;">RELATÓRIO DE DIÁRIAS</div>
+                    <div style="text-align: center; margin-bottom: 16px; text-transform: uppercase; font-weight: 700; font-size: 0.78rem; color: #059669; letter-spacing: 0.6px;">${periodoLabel}</div>
+
+                    <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 0.92rem;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom: 6px;"><span style="color:#475569; font-weight:600;">Faturamento:</span> <strong class="hideable-value">${formatCurrency(totalGeral)}</strong></div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom: 6px;"><span style="color:#475569; font-weight:600;">Recebido:</span> <strong style="color: #059669;" class="hideable-value">${formatCurrency(totalRecebido)}</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span style="color:#475569; font-weight:600;">A Receber:</span> <strong style="color: #ef4444;" class="hideable-value">${formatCurrency(totalPendente)}</strong></div>
                     </div>
-                    
-                    <div style="font-weight: bold; margin-bottom: 6px;">LANÇAMENTOS DETALHADOS:</div>
+
+                    <div style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin-bottom: 8px;">Lançamentos Detalhados</div>
                     ${listaHtml}
-                    <div style="text-align: center; font-size: 0.7rem; color: #666; margin-top: 15px;">Gerado em ${new Date().toLocaleDateString('pt-BR')}</div>
+                    <div style="text-align: center; font-size: 0.72rem; color: #64748b; margin-top: 16px;">Gerado em ${new Date().toLocaleDateString('pt-BR')}</div>
                 </div>
-                <div style="text-align:center; font-size: 0.8rem; color: var(--text-secondary); margin-top: 15px;">
+                <div style="text-align:center; font-size: 0.8rem; color: var(--text-secondary); margin-top: 14px;">
                     Tire um print (captura de tela) desta página.
                 </div>
             `;
-            setTimeout(() => { document.body.classList.add('stats-open'); }, 100);
+            setTimeout(() => {
+                document.body.classList.add('stats-open');
+            }, 100);
         }
 
-        document.getElementById('diariaForm').addEventListener('submit', function(e) {
+        document.getElementById('diariaForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const valor = parseFloat(document.getElementById('valor').value);
-            if (valor <= 0) return showDialog('Atenção', 'O valor deve ser maior que zero!', 'alert');
-            
+            if (isNaN(valor) || valor <= 0) {
+                return showDialog('Atenção', 'O valor deve ser maior que zero!', 'alert');
+            }
+
             adicionarDiaria({
                 id: Date.now() + Math.floor(Math.random() * 1000),
                 data: document.getElementById('data').value,
@@ -688,13 +2277,16 @@
                 recebido: false,
                 createdAt: new Date().toISOString()
             });
-            
+
             this.reset();
-            document.getElementById('data').valueAsDate = new Date();
+            atualizarDisplayData(toISODateLocal(new Date()));
             renderizarApp();
         });
 
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharModais(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') fecharModais();
+        });
+
         renderizarApp();
     </script>
 </body>
